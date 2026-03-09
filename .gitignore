@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# MacOS
+.DS_Store
+
+# Training artifacts
+checkpoints/
+logs/
+logs_summary/
+test_results/
+results/
+
+# NAS outputs (keep code, ignore generated results)
+nas/
+
+# IDE
+.vscode/
+.idea/

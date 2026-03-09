@@ -1,0 +1,1 @@
+python train_weather_ppo_gp_hourly.py --rl_pool 10 --gp_pool 10 --step 300000 --retrain_frequency 25 --batch_size 512

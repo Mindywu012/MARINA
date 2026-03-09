@@ -1,0 +1,27 @@
+{
+  "user_prompt": "Your task is to assist me in selecting the best parameters for a given model architecture, which includes some undefined layers and available operations. The model will be trained and tested on MT-MHW, and your objective will be to maximize the model's performance on MT-MHW. MT-MHW is the SST (sea surface temperature) and MHW (Marine heatwave) dataset. MT-MHW includes key meteorological variables that govern MHW evolution, providing a comprehensive basis for research on multiple timescales MHW forecasting. Different timescale has different characteristics. Hourly data are noisy with fine-grained patterns; daily data show clearer seasonality and moderate trends; weekly data are smoother, highlighting long-term dynamics. I will tell you the frequency of the current dataset. Please select the proper parameters according to the frequency.",
+  "model_definition": {
+    "class_name": "Model",
+    "components": [
+      "series_decomp(kernel_size_0)",
+      "dropout_layer(dropout)",
+      "predict_linear_1(seq_len -> seq_len + pred_len)",
+      "block1(enc_in -> d_model1 -> d_model2 -> d_model3, kernel_size_1, layer_num_block1)",
+      "predict_linear_2(pred_len -> seq_len + pred_len)",
+      "block2(factor_num -> d_model1 -> d_model2 -> d_model3, kernel_size_2, layer_num_block2)",
+      "reg_head(head_dim -> c_out)"
+    ]
+  },
+  
+  "undefined_parameters": {
+    "layer_num_1": ["0", "1", "2", "3", "4", "5"],
+    "layer_num_2": ["0", "1", "2", "3", "4", "5"],
+    "d_model1": ["64", "128", "256", "512", "768", "1024"],
+    "d_model2": ["64", "128", "256", "512", "768", "1024"],
+    "d_model3": ["64", "128", "256", "512", "768", "1024"],
+    "dropout": ["0.0", "0.1", "0.2", "0.3", "0.4", "0.5"],
+    "kernel_size_1": ["3", "5", "7", "9", "21", "23", "25"],
+    "kernel_size_2": ["3", "5", "7", "9", "21", "23", "25"]
+  },
+  "instruction": "maximize the model's performance on MT-MHW, please provide me with your suggested operation for the undefined parameters only. Your response should be an operation ID list for the undefined parameters. For example: [1, 2, ..., 0] means we use operation 1 for layer_num_1, operation 2 for layer_num_2, ..., operation 0 for kernel_size_2."
+}

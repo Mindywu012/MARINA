@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=1 python train_weather_ppo_gp_daily.py --rl_pool 100 --gp_pool 50 --step 500000 --retrain_frequency 25 --batch_size 512
