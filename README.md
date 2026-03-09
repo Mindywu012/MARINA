@@ -1,36 +1,12 @@
 # MARINA
 
-This repository contains the implementation of **MARINA**, A Lightweight Physics-Aware Framework for Multi-Scale Marine Heatwaves Forecasting :
+This repository contains the implementation of **MARINA**, A Lightweight Physics-Aware Framework for Multi-Scale Marine Heatwaves Forecasting.
 
 ![MARINA model architecture](figures/Picture%201.jpg)
 
 
 1. **Stage1: Factor Mining** (`factors_mining/`)
 2. **Stage2: Forecasting** (`forecasting/`)
-
-## Repository Layout
-
-```text
-MARINA-V2/
-  README.md
-  requirements.txt
-  factors_mining/
-    train_weather_ppo_gp_daily.py
-    train_weather_ppo_gp_hourly.py
-    train_weather_ppo_gp_weekly.py
-    scripts/
-      daily/pool20/run.sh
-      hourly/pool20/run.sh
-      weekly/pool20/run.sh
-    dataset/
-  forecasting/
-    run_nas_train.py
-    script/run_nas_daily.sh
-    models/
-    exp/
-    data_provider/
-    datasets/
-```
 
 ## Environment
 
